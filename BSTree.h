@@ -30,7 +30,7 @@ private:
 	BSNode<T>* insert(BSNode<T>* n, T e){
    		if (n == nullptr){
 			nelem++;
-        		return new BSNode(e);
+        		return new BSNode<T>(e);
     		}
 		else if (n->elem == e){
     	    		throw runtime_error("El elemento ya existe");

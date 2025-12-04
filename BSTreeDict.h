@@ -26,15 +26,15 @@ public:
 	    return entryCount;
 	}
 	void insert(string key, V value) override {
-	    tree->insert(TableEntry(key,value));
+	    tree->insert(TableEntry<V>(key,value));
 	    entryCount++;	
 	}
 	V remove(string key) override {
 	    try{	
 		V e;
-		auto entry = tree->search(TableEntry(key,e));
+		auto entry = tree->search(TableEntry<V>(key,e));
 		auto value = entry.value; //Obtener valor
-		tree->remove(TableEntry(key,e)); // Eliminar el elemento del árbol
+		tree->remove(TableEntry<V>(key,e)); // Eliminar el elemento del árbol
 		entryCount--;
 		return value;
 	}
@@ -44,7 +44,7 @@ public:
 	}
 	V search(string key) const override {
 	    V e;
-	    auto entry = tree->search(TableEntry(key,e));
+	    auto entry = tree->search(TableEntry<V>(key,e));
             return entry.value;
 	}
 	V operator[](string key) const {
