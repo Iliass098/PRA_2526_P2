@@ -16,7 +16,7 @@ private:
 	
 public:
 	BSTreeDict() {
-	    tree = new BSTree<TableEntry<V>>(); // Crear un ABB vacío
+	    tree = new BSTree<TableEntry<V>>();
 	    entryCount = 0;
 	}
 	~BSTreeDict() {
